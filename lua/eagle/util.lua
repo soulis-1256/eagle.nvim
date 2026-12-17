@@ -868,21 +868,26 @@ function M.create_eagle_win(keyboard_event)
                 severity = "Hint"
             end
 
-            table.insert(messages, "severity: " .. severity)
-            table.insert(messages, "source: " .. diagnostic_message.source)
+            if (type(severity) == "string" and severity ~= "") or type(severity) == "number" then
+                table.insert(messages, "severity: " .. severity)
+            end
+
+            -- some diagnostics may not fill the source field
+            if type(diagnostic_message.source) == "string" and diagnostic_message.source ~= "" then
+                table.insert(messages, "source: " .. diagnostic_message.source)
+            end
 
             -- some diagnostics may not fill the code field
-            if diagnostic_message.code then
+            if (type(diagnostic_message.code) == "string" and diagnostic_message.code ~= "")
+                or type(diagnostic_message.code) == "number" then
                 table.insert(messages, "code: " .. diagnostic_message.code)
             end
 
             -- some diagnostics may not fill the hypertext reference field
-            local href = diagnostic_message.user_data and
-                diagnostic_message.user_data.lsp and diagnostic_message.user_data.lsp.codeDescription and
-                diagnostic_message.user_data.lsp.codeDescription.href
+            local href = vim.tbl_get(diagnostic_message, "user_data", "lsp", "codeDescription", "href")
 
-            if href then
-                table.insert(messages, "href: " .. diagnostic_message.user_data.lsp.codeDescription.href)
+            if type(href) == "string" and href ~= "" then
+                table.insert(messages, "href: " .. href)
             end
 
             -- newline
