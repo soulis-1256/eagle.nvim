@@ -35,6 +35,10 @@ local defaults = {
   --you can have both keyboard_mode and mouse_mode enabled at the same time
   keyboard_mode = false,
 
+  --show a notification in keyboard mode when there are no diagnostics or LSP hover info
+  --does not affect mouse mode
+  notify_on_empty = true,
+
   --logging, runtime info
   --enable if the plugin isn't working as expected
   --and check with ':messages'

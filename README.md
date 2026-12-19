@@ -130,6 +130,7 @@ All options can be passed to the `setup()` function. See [config.lua](./lua/eagl
     improved_markdown=true,
     mouse_mode=true,
     keyboard_mode=false,
+    notify_on_empty=true,
     logging=false,
     close_on_cmd=true,
     show_lsp_info=true,
